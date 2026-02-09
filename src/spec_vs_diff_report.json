@@ -1,0 +1,70 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-08T11:15:54.871Z",
+  "summary": "Frontend implements create-link flow with copy-to-clipboard and a public proposal view route with Valentine-themed styling and references to generated static assets. Backend implements proposal creation and fetching, but does not meet stable storage and optional-return requirements; also adds unrequested methods/auth scaffolding.",
+  "missing_requirements": [
+    {
+      "id": "REQ-3",
+      "requirement": "Proposals persist across canister upgrades via stable storage.",
+      "reason": "Backend stores proposals in an in-memory Map and uses a non-stable counter; no stable variables or upgrade hooks are shown.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "There is a query method to fetch a proposal by id that returns null/none when not found.",
+      "reason": "getProposal is declared to return `async Proposal` and traps with \"Proposal not found\" instead of returning an optional/null value.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "requirement": "Generated images are placed under frontend/public/assets/generated and referenced by the UI.",
+      "reason": "UI references `/assets/generated/valentine-bg.dim_1920x1080.png` and `/assets/generated/heart-icon.dim_256x256.png`, but the diff summary does not include adding these files under `frontend/public/assets/generated`.",
+      "evidence": [
+        "frontend/src/components/ValentineLayout.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Added backend method to fetch all proposals.",
+      "reason": "BuildRequest only requires create and fetch-by-id methods; `getAllProposals` is additional functionality not requested.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    },
+    {
+      "description": "Introduced Internet Identity authentication scaffolding and anonymous/authenticated actor switching.",
+      "reason": "BuildRequest states authentication is not required (and no auth features were requested). The diff adds II provider/hooks and identity-based actor recreation logic.",
+      "evidence": [
+        "frontend/src/hooks/useInternetIdentity.ts",
+        "frontend/src/hooks/useActor.ts",
+        "frontend/src/main.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.78,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/ValentineLayout.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/lib/proposalIdCodec.ts",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/CreateProposalPage.tsx",
+    "frontend/src/pages/ProposalViewPage.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

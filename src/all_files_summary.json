@@ -1,0 +1,18 @@
+{
+  "backend/main.mo": "Implements a proposal-creation canister storing proposals in a map, with functions to create, fetch one, or list all proposals.",
+  "feature_evidence.json": "Lists feature evidence records mapping features to affected frontend files and components for validation.",
+  "frontend/index.css": "Defines Tailwind base layers and extensive Valentine-themed color variables for styling.",
+  "frontend/index.html": "Provides the root HTML document loading the React app via main.tsx.",
+  "frontend/src/App.tsx": "Sets up TanStack Router with routes for creating and viewing proposals, wrapped in a Valentine layout.",
+  "frontend/src/components/ValentineLayout.tsx": "Defines the app’s themed layout with background imagery, header, footer, and slot for page content.",
+  "frontend/src/hooks/useActor.ts": "Creates and manages an authenticated or anonymous backend actor, refreshing dependent queries on identity changes.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Implements Internet Identity auth context, loading, storing, and managing user identities.",
+  "frontend/src/hooks/useQueries.ts": "Provides React Query hooks to create proposals and fetch single or all proposals through the actor.",
+  "frontend/src/index.css": "Defines another Tailwind color theme with Valentine-style tones and typography rules.",
+  "frontend/src/lib/proposalIdCodec.ts": "Encodes and decodes proposal IDs between Uint8Array and URL-safe base64 strings.",
+  "frontend/src/main.tsx": "Bootstraps the React app with QueryClient and InternetIdentityProvider wrappers.",
+  "frontend/src/pages/CreateProposalPage.tsx": "Form page allowing users to enter recipient, sender, and message, then submit to create a proposal and generate a shareable encoded link with copy support.",
+  "frontend/src/pages/ProposalViewPage.tsx": "Loads and displays a proposal using a decoded link ID, handling invalid links, loading states, and rendering a styled Valentine message.",
+  "frontend/tailwind.config.js": "Tailwind CSS configuration extending colors, animations, typography, and theming for a Valentine‑styled UI with custom plugins.",
+  "project_state.json": "Tracks project metadata, requirements, features, and pending requests for the Valentine Proposal Link Maker app."
+}

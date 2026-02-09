@@ -1,0 +1,116 @@
+{
+  "kind": "build_request",
+  "title": "Valentine Proposal Link Maker (Create and Share Personalized Proposal Links)",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Provide a simple “Create proposal link” flow where a user can enter a personalized Valentine proposal (at minimum: recipient name and a message; optionally sender name) and submit it to generate a shareable link.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Valentine Proposal Link Maker."
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can input recipient name and a proposal message in a form.",
+        "Submitting the form creates a new proposal record via the backend and returns a unique link/URL.",
+        "The UI provides a one-click copy-to-clipboard action for the generated link.",
+        "All user-facing text is in English."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement a public “proposal view” page that loads proposal data from the backend using the link’s unique identifier and renders the personalized Valentine message in a clean, readable layout.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Valentine Proposal Link Maker."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Opening a generated link displays the correct proposal content (recipient name + message, and sender name if provided).",
+        "If the identifier is invalid or not found, show a friendly English error state (e.g., “This proposal link is invalid or has expired.”).",
+        "The proposal view does not require authentication to read."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Backend (single Motoko actor): store created proposals in stable state and expose Candid methods to (1) create a proposal and return its unique id and (2) fetch a proposal by id.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Valentine Proposal Link Maker."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Proposals persist across canister upgrades via stable storage.",
+        "There is an update method to create a proposal that returns a unique id.",
+        "There is a query method to fetch a proposal by id that returns null/none when not found.",
+        "Input validation rejects empty messages (and empty recipient name if required by the UI)."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Add a coherent Valentine-themed visual design system and apply it consistently across the create and view pages (avoid blue/purple). Include typography, spacing, and component styling choices appropriate for a romantic greeting/proposal app.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Valentine Proposal Link Maker."
+        ]
+      },
+      "acceptanceCriteria": [
+        "App has a consistent theme (e.g., warm reds/pinks/cream, playful/romantic typography) applied across pages.",
+        "Create and view pages look visually cohesive and polished using Tailwind styling.",
+        "Design avoids a blue/purple primary palette."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Generate and include static visual assets to support the Valentine theme, and render them directly from the frontend as static files (do not serve images from the backend).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Valentine Proposal Link Maker."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generated images are placed under frontend/public/assets/generated and referenced by the UI.",
+        "The create and/or view pages visibly incorporate the generated assets (e.g., background/hero and an icon).",
+        "No backend endpoints are used for image delivery."
+      ]
+    }
+  ],
+  "constraints": [
+    "Use English for any user-facing text.",
+    "Backend must remain a single Motoko actor (no additional backend services).",
+    "Do not edit files under frontend/src/components/ui or any frontend immutablePaths; compose them instead if needed."
+  ],
+  "nonGoals": [
+    "No third-party authentication providers (only Internet Identity is allowed, but authentication is not required for this app unless explicitly added later).",
+    "No real-time features (no WebSockets/chat/live updates).",
+    "No payments or external database integrations."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Soft romantic hearts background illustration (valentine-bg.dim_1920x1080.png)",
+      "Simple heart icon with clean outline (heart-icon.dim_256x256.png)"
+    ],
+    "edits": []
+  }
+}

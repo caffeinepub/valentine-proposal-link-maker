@@ -1,0 +1,132 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Valentine Proposal Link Maker (Frontend)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Implement a create-proposal form that submits proposal data and returns a shareable link with one-click copy.",
+      "acceptanceCriteria": [
+        "User can input recipient name and a proposal message in a form.",
+        "Submitting the form creates a new proposal record via the backend and returns a unique link/URL.",
+        "The UI provides a one-click copy-to-clipboard action for the generated link.",
+        "All user-facing text is in English."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/CreateProposalPage.tsx",
+          "operation": "create",
+          "description": "Create the \"Create proposal link\" page with a form (recipient name, message, optional sender name), submit handling, loading/error states, and a rendered result section showing the generated shareable URL plus a copy-to-clipboard button. Use shadcn-ui components (e.g., Card, Button, Input, Textarea, Alert) to provide consistent form controls and feedback. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/lib/proposalIdCodec.ts",
+          "operation": "create",
+          "description": "Add a small utility to encode/decode proposal ids between Uint8Array and a URL-safe string format for routing and link generation."
+        },
+        {
+          "path": "frontend/src/lib/backendClient.ts",
+          "operation": "create",
+          "description": "Add a thin frontend wrapper for calling the backend capability to create proposals (recipientName, message, senderName) and returning the created id, using the existing core-infrastructure backend connection configuration. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the create page into the app navigation/routing so it is reachable as the primary flow (e.g., default route)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement a public proposal view page that loads proposal data by id from the backend and shows a friendly error state for invalid links.",
+      "acceptanceCriteria": [
+        "Opening a generated link displays the correct proposal content (recipient name + message, and sender name if provided).",
+        "If the identifier is invalid or not found, show a friendly English error state (e.g., “This proposal link is invalid or has expired.”).",
+        "The proposal view does not require authentication to read."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ProposalViewPage.tsx",
+          "operation": "create",
+          "description": "Create a public proposal view page that reads the proposal id from the route, decodes it, fetches the proposal from the backend, and renders recipient name, message, and optional sender name in a clean layout; include loading and friendly not-found/invalid-id error states in English. Use shadcn-ui components (e.g., Card, Alert, Skeleton where applicable) for consistent presentation. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/lib/backendClient.ts",
+          "operation": "modify",
+          "description": "Extend the backend client wrapper to fetch a proposal by id for the proposal view page, mapping errors/not-found into a safe UI-level result."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Register a public route for proposal viewing (e.g., /p/:id) and ensure it is accessible without any authentication guard."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Create and apply a cohesive Valentine-themed Tailwind design system (warm reds/pinks/cream; avoid blue/purple) across create and view pages.",
+      "acceptanceCriteria": [
+        "App has a consistent theme (e.g., warm reds/pinks/cream, playful/romantic typography) applied across pages.",
+        "Create and view pages look visually cohesive and polished using Tailwind styling.",
+        "Design avoids a blue/purple primary palette."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Adjust global CSS variables and base styles to establish a Valentine palette (warm reds/pinks/cream), typography, and background/foreground contrast; ensure no blue/purple is used as the primary palette."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme tokens (colors, radii, shadows, typography defaults) to support the Valentine theme consistently across components and pages."
+        },
+        {
+          "path": "frontend/src/components/ValentineLayout.tsx",
+          "operation": "create",
+          "description": "Add an app layout component that applies consistent spacing/typography, a romantic header area, and themed container styling shared by create and view pages; compose shadcn-ui primitives (e.g., Card) without editing files under frontend/src/components/ui. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap routed pages with ValentineLayout so both create and view screens share the same themed structure and styling."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Add generated Valentine-themed static image assets under public/ and visibly incorporate them into the create/view UI without serving images from the backend.",
+      "acceptanceCriteria": [
+        "Generated images are placed under frontend/public/assets/generated and referenced by the UI.",
+        "The create and/or view pages visibly incorporate the generated assets (e.g., background/hero and an icon).",
+        "No backend endpoints are used for image delivery."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/valentine-bg.dim_1920x1080.png",
+          "operation": "create",
+          "description": "Add the generated static background illustration asset at frontend/public/assets/generated/valentine-bg.dim_1920x1080.png so it can be referenced directly by the frontend UI."
+        },
+        {
+          "path": "frontend/public/assets/generated/heart-icon.dim_256x256.png",
+          "operation": "create",
+          "description": "Add the generated static heart icon asset at frontend/public/assets/generated/heart-icon.dim_256x256.png so it can be referenced directly by the frontend UI."
+        },
+        {
+          "path": "frontend/src/components/ValentineLayout.tsx",
+          "operation": "modify",
+          "description": "Incorporate frontend/public/assets/generated/valentine-bg.dim_1920x1080.png as a visible page background/hero treatment and frontend/public/assets/generated/heart-icon.dim_256x256.png in the header/branding area; ensure assets are referenced as static frontend files (no backend image delivery). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/CreateProposalPage.tsx",
+          "operation": "modify",
+          "description": "Ensure the create page visibly incorporates the Valentine assets (either via ValentineLayout usage or additional inline page ornamentation) while keeping the flow readable and accessible. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/ProposalViewPage.tsx",
+          "operation": "modify",
+          "description": "Ensure the proposal view page visibly incorporates the Valentine assets (either via ValentineLayout usage or page-level decoration) and remains clean and readable. Verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}

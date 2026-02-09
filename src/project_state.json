@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Build a Valentine Proposal Link Maker app that generates custom links opening personalized Valentine messages.",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Soft romantic hearts background illustration (valentine-bg.dim_1920x1080.png)\n- Simple heart icon with clean outline (heart-icon.dim_256x256.png)",
+  "existing_features": [
+    {
+      "id": "feature-provide-a-simple-create-proposal-link-flow-where-a-user-can-enter-a-personalized-valentine-proposal-at-minimum-recipient-name-and-a-message-optionally-sender-name-and-submit-it-to-generate-a-shareable-link",
+      "title": "Provide a simple “Create proposal link” flow where a user can enter a personalized Valentine proposal (at minimum: recipient name and a message; optionally sender name) and submit it to generate a shareable link.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-public-proposal-view-page-that-loads-proposal-data-from-the-backend-using-the-link-s-unique-identifier-and-renders-the-personalized-valentine-message-in-a-clean-readable-layout",
+      "title": "Implement a public “proposal view” page that loads proposal data from the backend using the link’s unique identifier and renders the personalized Valentine message in a clean, readable layout.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-coherent-valentine-themed-visual-design-system-and-apply-it-consistently-across-the-create-and-view-pages-avoid-blue-purple-include-typography-spacing-and-component-styling-choices-appropriate-for-a-romantic-greeting-proposal-app",
+      "title": "Add a coherent Valentine-themed visual design system and apply it consistently across the create and view pages (avoid blue/purple). Include typography, spacing, and component styling choices appropriate for a romantic greeting/proposal app.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-and-include-static-visual-assets-to-support-the-valentine-theme-and-render-them-directly-from-the-frontend-as-static-files-do-not-serve-images-from-the-backend",
+      "title": "Generate and include static visual assets to support the Valentine theme, and render them directly from the frontend as static files (do not serve images from the backend).",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Valentine Proposal Link Maker: generate a custom shareable link that opens a personalized Valentine message.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Backend (single Motoko actor): store created proposals in stable state and expose Candid methods to (1) create a proposal and return its unique id and (2) fetch a proposal by id.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Valentine Proposal Link Maker",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

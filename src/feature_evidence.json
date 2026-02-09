@@ -1,0 +1,85 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-provide-a-simple-create-proposal-link-flow-where-a-user-can-enter-a-personalized-valentine-proposal-at-minimum-recipient-name-and-a-message-optionally-sender-name-and-submit-it-to-generate-a-shareable-link",
+      "featureTitle": "Provide a simple “Create proposal link” flow where a user can enter a personalized Valentine proposal (at minimum: recipient name and a message; optionally sender name) and submit it to generate a shareable link.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/lib/proposalIdCodec.ts",
+        "frontend/src/pages/CreateProposalPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-public-proposal-view-page-that-loads-proposal-data-from-the-backend-using-the-link-s-unique-identifier-and-renders-the-personalized-valentine-message-in-a-clean-readable-layout",
+      "featureTitle": "Implement a public “proposal view” page that loads proposal data from the backend using the link’s unique identifier and renders the personalized Valentine message in a clean, readable layout.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/ProposalViewPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-coherent-valentine-themed-visual-design-system-and-apply-it-consistently-across-the-create-and-view-pages-avoid-blue-purple-include-typography-spacing-and-component-styling-choices-appropriate-for-a-romantic-greeting-proposal-app",
+      "featureTitle": "Add a coherent Valentine-themed visual design system and apply it consistently across the create and view pages (avoid blue/purple). Include typography, spacing, and component styling choices appropriate for a romantic greeting/proposal app.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/ValentineLayout.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-generate-and-include-static-visual-assets-to-support-the-valentine-theme-and-render-them-directly-from-the-frontend-as-static-files-do-not-serve-images-from-the-backend",
+      "featureTitle": "Generate and include static visual assets to support the Valentine theme, and render them directly from the frontend as static files (do not serve images from the backend).",
+      "files": [
+        "frontend/src/components/ValentineLayout.tsx",
+        "frontend/src/pages/CreateProposalPage.tsx",
+        "frontend/src/pages/ProposalViewPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

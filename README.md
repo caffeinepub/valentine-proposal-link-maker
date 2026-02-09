@@ -1,2 +1,3 @@
-# valentine-proposal-link-maker
-Exported from Caffeine project: Valentine Proposal Link Maker
+## Valentine Proposal Link Maker
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`
